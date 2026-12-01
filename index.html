@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotter/ADKAR – Coaching &amp; Change Planner</title>
+<style>
+:root{--paper:#ECE2C6;--paper2:#F6EFDC;--ink:#2A2620;--soft:#5A4F3C;--red:#A8231B;--line:#B9AC8A;--ok:#3F5A2A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Courier New",Courier,monospace;font-size:16px;line-height:1.45}
+header{padding:18px 16px 8px;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.stamp{display:inline-block;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--red);border:4px double var(--red);padding:4px 12px;transform:rotate(-1.5deg);font-size:20px;margin:0}
+.file{font-size:12px;letter-spacing:1px;color:var(--soft);margin:4px 0 0}
+#timer{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#clock{font-size:22px;font-weight:700;min-width:84px;text-align:center;border:2px solid var(--ink);padding:2px 8px;background:var(--paper2)}
+#clock.warn{color:var(--red);border-color:var(--red)}
+nav{display:flex;gap:4px;padding:10px 16px 0;flex-wrap:wrap;border-bottom:2px solid var(--ink)}
+nav button{font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:13px;background:var(--paper2);border:2px solid var(--ink);border-bottom:none;padding:8px 12px;cursor:pointer;color:var(--ink)}
+nav button.on{background:var(--ink);color:var(--paper)}
+main{max-width:1000px;margin:0 auto;padding:16px}
+section.tab{display:none}section.tab.on{display:block}
+h2{font-size:18px;text-transform:uppercase;letter-spacing:1px;margin:22px 0 8px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+h3{font-size:15px;text-transform:uppercase;margin:14px 0 6px}
+label{display:block;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px;margin:10px 0 4px}
+textarea,input,select{width:100%;font:inherit;font-size:15px;background:var(--paper2);color:var(--ink);border:2px solid var(--ink);padding:8px}
+textarea{min-height:110px;resize:vertical}
+#c-case,#m-case{min-height:180px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn{font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:13px;padding:10px 14px;border:2px solid var(--ink);background:var(--paper2);color:var(--ink);cursor:pointer}
+.btn.main{background:var(--red);border-color:var(--red);color:#FBF6EA}
+.btn.small{padding:6px 10px;font-size:12px}
+.hint{font-size:13px;color:var(--soft);margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);background:var(--paper2);padding:4px 8px;font-size:13px;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;margin:0}
+.chip input{width:auto;margin:0}
+.panel{border:2px solid var(--ink);background:var(--paper2);padding:12px 14px;margin:12px 0}
+.out{border:2px solid var(--ink);background:#FBF6EA;padding:6px 18px 18px;margin-top:16px}
+.out h2{color:var(--red);border-bottom-color:var(--red)}
+.out ul,.out ol{padding-left:22px;margin:6px 0}
+.out li{margin:3px 0}
+.out table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+.out th,.out td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.out th{background:var(--paper);text-transform:uppercase;font-size:12px;letter-spacing:.5px}
+.say{border-left:6px solid var(--red);background:var(--paper2);padding:8px 12px;margin:8px 0;font-style:italic}
+.tag{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:700;font-size:12px;padding:1px 6px;text-transform:uppercase;margin-right:6px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:520px;margin:8px 0}
+.quad div{border:2px solid var(--line);padding:6px 8px;font-size:13px;background:var(--paper2)}
+.quad div.hit{border:3px solid var(--red);background:#F7E3DC}
+.model{border:2px solid var(--ink);background:var(--paper2);padding:10px 14px;margin:10px 0}
+.model h3{margin-top:4px;color:var(--red)}
+.case{border:2px dashed var(--ink);padding:10px 12px;margin:10px 0;background:var(--paper2)}
+.case p{margin:4px 0 8px;font-size:14px}
+.empty{color:var(--soft);font-style:italic}
+@media(max-width:640px){.out{padding:4px 10px 12px}.out table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.out th,.out td{min-width:130px}nav button{padding:8px 9px;font-size:12px}}
+footer{font-size:12px;color:var(--soft);text-align:center;padding:20px}
+@media print{header,nav,.no-print,footer{display:none!important}body{background:#fff}.out{border:none;background:#fff;padding:0}section.tab{display:none!important}section.tab.on{display:block!important}.panel,.editor{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<p class="stamp">Kotter / ADKAR</p>
+<p class="file">COACHING DISCUSSION · CHANGE MANAGEMENT · OFFLINE</p>
+</div>
+<div id="timer" class="no-print">
+<span id="clock">00:00</span>
+<button class="btn small" data-min="15">15'</button>
+<button class="btn small" data-min="20">20'</button>
+<button class="btn small" data-min="30">30'</button>
+<button class="btn small" id="t-stop">Stop</button>
+</div>
+</header>
+<nav class="no-print">
+<button data-tab="coach" class="on">Coaching</button>
+<button data-tab="change">Change</button>
+<button data-tab="practice">Esercitati</button>
+<button data-tab="models">Modelli</button>
+</nav>
+<main>
+
+<!-- COACHING -->
+<section class="tab on" id="tab-coach">
+<div class="editor">
+<h2>1 · Incolla il caso di coaching</h2>
+<p class="hint">Incolla il brief del giorno (in inglese). L’app estrae dati, ruolo e temi; poi correggi i campi e genera il piano. Il piano esce in inglese, pronto da usare.</p>
+<textarea id="c-case" placeholder="Paste the coaching brief here…"></textarea>
+<div class="btns"><button class="btn main" id="c-analyse">Analizza il caso</button><button class="btn" id="c-clear">Pulisci</button></div>
+
+<div id="c-fields" style="display:none">
+<h2>2 · Controlla e completa</h2>
+<div class="row">
+<div><label for="c-name">Nome del collega</label><input id="c-name"></div>
+<div><label for="c-role">Ruolo</label><input id="c-role"></div>
+</div>
+<div class="row">
+<div><label for="c-exp">Esperienza</label>
+<select id="c-exp"><option value="new">Nuovo / in formazione</option><option value="developing" selected>In crescita</option><option value="experienced">Esperto</option></select></div>
+<div><label for="c-will">Motivazione percepita</label>
+<select id="c-will"><option value="high">Alta / vuole migliorare</option><option value="unknown" selected>Non chiara</option><option value="low">Bassa / resistente</option></select></div>
+</div>
+<label for="c-issue">Il problema in una frase</label>
+<input id="c-issue">
+<label for="c-data">Dati chiave (uno per riga)</label>
+<textarea id="c-data"></textarea>
+<label for="c-goal">Obiettivo misurabile</label>
+<input id="c-goal">
+<label>Temi rilevati (aggiungi o togli)</label>
+<div class="chips" id="c-themes"></div>
+<div class="btns"><button class="btn main" id="c-generate">Genera il piano di coaching</button></div>
+</div>
+</div>
+<div id="c-out"></div>
+</section>
+
+<!-- CHANGE -->
+<section class="tab" id="tab-change">
+<div class="editor">
+<h2>1 · Incolla lo scenario di change</h2>
+<p class="hint">Incolla lo scenario del giorno. L’app riconosce il tipo di cambiamento, i gruppi coinvolti e le scadenze; poi genera un piano con Kotter e ADKAR.</p>
+<textarea id="m-case" placeholder="Paste the change scenario here…"></textarea>
+<div class="btns"><button class="btn main" id="m-analyse">Analizza lo scenario</button><button class="btn" id="m-clear">Pulisci</button></div>
+
+<div id="m-fields" style="display:none">
+<h2>2 · Controlla e completa</h2>
+<label for="m-what">Il cambiamento in una frase</label>
+<input id="m-what">
+<label for="m-why">Perché serve (beneficio per clienti e azienda)</label>
+<input id="m-why">
+<div class="row">
+<div><label for="m-scope">Perimetro (centri / persone)</label><input id="m-scope"></div>
+<div><label for="m-deadline">Scadenza</label><input id="m-deadline"></div>
+</div>
+<label for="m-groups">Gruppi coinvolti (separati da virgola)</label>
+<input id="m-groups">
+<label for="m-resist">Resistenze / preoccupazioni note (una per riga)</label>
+<textarea id="m-resist"></textarea>
+<label>Tipo di cambiamento (aggiungi o togli)</label>
+<div class="chips" id="m-themes"></div>
+<div class="btns"><button class="btn main" id="m-generate">Genera il piano di change</button></div>
+</div>
+</div>
+<div id="m-out"></div>
+</section>
+
+<!-- PRACTICE -->
+<section class="tab" id="tab-practice">
+<h2>Casi di prova</h2>
+<p class="hint">Casi inventati per allenarti. Avvia il timer, prepara il tuo piano a mano, poi confrontalo con quello generato.</p>
+<div id="p-cases"></div>
+</section>
+
+<!-- MODELS -->
+<section class="tab" id="tab-models">
+<h2>I modelli in breve</h2>
+<div id="models"></div>
+</section>
+
+<div class="btns no-print" id="out-btns" style="display:none">
+<button class="btn" id="b-copy">Copia il piano</button>
+<button class="btn" id="b-print">Stampa / PDF</button>
+<button class="btn" id="b-edit">Torna ai campi</button>
+</div>
+<p class="hint no-print" id="copy-msg"></p>
+</main>
+<footer>Funziona offline · I dati restano solo su questo dispositivo · Piani generati con regole fisse: rileggili e adattali sempre al caso.</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function has(t,arr){for(var i=0;i<arr.length;i++){if(t.indexOf(arr[i])>-1)return true}return false}
+function lines(s){return String(s||"").split(/\n+/).map(function(x){return x.trim()}).filter(Boolean)}
+function sentences(t){return String(t||"").replace(/\s+/g," ").replace(/([.!?])\s+/g,"$1\u0001").split("\u0001").map(function(x){return x.trim()}).filter(Boolean)}
+function ul(arr){return "<ul>"+arr.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"}
+function store(k,v){try{localStorage.setItem("kotterAdkar."+k,JSON.stringify(v))}catch(e){}}
+function load(k){try{var v=localStorage.getItem("kotterAdkar."+k);return v?JSON.parse(v):null}catch(e){return null}}
+
+/* ---------- Tabs ---------- */
+var current="coach";
+$$("nav button").forEach(function(b){b.addEventListener("click",function(){
+  $$("nav button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+  $$("section.tab").forEach(function(s){s.classList.remove("on")});
+  current=b.getAttribute("data-tab");$("#tab-"+current).classList.add("on");updateOutBtns();
+})});
+function updateOutBtns(){
+  var out=current==="coach"?$("#c-out"):current==="change"?$("#m-out"):null;
+  $("#out-btns").style.display=(out&&out.innerHTML.trim())?"flex":"none";$("#copy-msg").textContent="";
+}
+
+/* ---------- Timer ---------- */
+var tEnd=0,tInt=null;
+function tick(){var left=Math.max(0,Math.round((tEnd-Date.now())/1000));var m=Math.floor(left/60),s=left%60;
+  $("#clock").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("#clock").classList.toggle("warn",left<=120);
+  if(left===0){clearInterval(tInt);tInt=null}}
+$$("#timer [data-min]").forEach(function(b){b.addEventListener("click",function(){tEnd=Date.now()+Number(b.getAttribute("data-min"))*60000;if(tInt)clearInterval(tInt);tInt=setInterval(tick,500);tick()})});
+$("#t-stop").addEventListener("click",function(){if(tInt)clearInterval(tInt);tInt=null;$("#clock").textContent="00:00";$("#clock").classList.remove("warn")});
+
+/* ---------- Knowledge: coaching ---------- */
+var CT={
+ conversion:{label:"Sales / conversion",kw:["conversion","convert","sales","selling","closing","below target","under target","revenue","units","hearing aid sales","target"],
+  hyp:["The consultation does not link test results to the customer’s daily life","No clear recommendation or trial is offered","Customers who don’t buy are not followed up","Low confidence handling price objections"],
+  reality:["Talk me through your last consultation that didn’t end in a sale – what happened?","At what point do customers usually hesitate?","How do you present the results and the options?","What happens after a customer leaves without buying?"],
+  options:["Shadow a top performer in a high-converting centre for a day","Role-play price objections and “I need to think about it”","Use a structured consultation checklist","Call every non-buyer within 48 hours","Invite family members to the appointment"],
+  kpi:["Conversion rate (sales ÷ hearing tests)","Follow-up calls made within 48h","Average value per sale"],focus:"conversion"},
+ customer:{label:"Customer experience",kw:["complaint","satisfaction","feedback","review","nps","unhappy","customer experience","returns"],
+  hyp:["Appointments feel rushed","Expectations are not set at the fitting","Aftercare appointments are missed"],
+  reality:["What do customers say about their visit?","Which recent complaint stands out for you, and why?","How do you set expectations at the fitting?"],
+  options:["Review appointment flow and timings","Agree an expectation-setting routine at fitting","Book aftercare checks at the fitting"],
+  kpi:["Customer satisfaction score","Number of complaints and returns","Aftercare appointments kept"],focus:"customer feedback"},
+ attendance:{label:"Attendance / punctuality",kw:["late","lateness","absence","absent","sick","attendance","punctual","timekeeping","time keeping"],
+  hyp:["Personal or health circumstances","Rota or commute problems","Low engagement"],
+  reality:["I’ve noticed a pattern in your start times – how do you see it?","Is anything outside work affecting you at the moment?","What would help you be here on time every day?"],
+  options:["Adjust the rota where reasonable","Refer to occupational health or the employee assistance programme","Agree clear expectations and a review date"],
+  kpi:["Late starts and absence days","Return-to-work conversations held"],focus:"attendance"},
+ engagement:{label:"Motivation / attitude",kw:["motivat","disengag","morale","attitude","negative","demotivat","frustrat","resist","reluctant","bored"],
+  hyp:["Feels unrecognised or overlooked","Unclear goals or career path","Disagrees with a recent change"],
+  reality:["What do you enjoy most in your role?","What is frustrating you at the moment?","Where would you like to be in a year’s time?"],
+  options:["Offer a stretch responsibility or mentor role","Agree a personal development goal","Recognise progress regularly and visibly"],
+  kpi:["Agreed actions completed","Quality of 1:1s and engagement"],focus:"motivation"},
+ skills:{label:"Skills / confidence",kw:["new ","trainee","junior","knowledge","skill","confidence","inexperienced","recently qualified","newly","struggl","joined"],
+  hyp:["Training is not yet embedded in daily practice","Lack of confidence rather than knowledge","No structured onboarding"],
+  reality:["Which part of the consultation feels most comfortable? And least?","What training have you had so far?","When did you last get feedback on a live appointment?"],
+  options:["A Learn–Improve–Develop plan for the key skill","Observed appointments with feedback straight after","A buddy from a top-performing centre"],
+  kpi:["Skills checklist signed off","Observed appointment scores"],focus:"confidence and skills"},
+ admin:{label:"Process / CRM / admin",kw:["crm","system","admin","paperwork","diary","data entry","records","booking"],
+  hyp:["The process is unclear","Low confidence with the system","Workload and time pressure"],
+  reality:["Walk me through how you record an appointment","What gets in the way of keeping records up to date?"],
+  options:["One-page quick-reference guide","Protected admin time in the diary","Peer support from a CRM champion"],
+  kpi:["CRM completion rate","Bookings recorded correctly"],focus:"processes"},
+ wellbeing:{label:"Wellbeing / stress",kw:["stress","personal","family","burnout","overwhelm","tired","health","bereave","caring for","anxious"],
+  hyp:["Outside pressures affecting focus","Workload is too high"],
+  reality:["How are you doing – really?","What is taking most of your energy right now?"],
+  options:["Signpost the employee assistance programme or occupational health","Temporary, agreed adjustments to workload","Shorter, more frequent check-ins"],
+  kpi:["Wellbeing check-ins held","Agreed adjustments in place"],focus:"wellbeing"},
+ teamwork:{label:"Team / behaviour",kw:["conflict","behaviour","behavior","rude","argument","tension","clash","fell out"],
+  hyp:["Roles are unclear","Personality clash","Stress spilling over"],
+  reality:["How would you describe working with the team at the moment?","What impact do you think this has on customers?"],
+  options:["Agree team ground rules","A facilitated conversation","Clarify roles and responsibilities"],
+  kpi:["Team feedback","Incidents and complaints"],focus:"working relationships"}
+};
+var ROLES=["hearing aid audiologist","hearing care audiologist","audiologist","centre manager","center manager","store manager","branch manager","clinic manager","receptionist","customer service","front desk","patient care coordinator","clinical assistant","hearing assistant","trainee"];
+var NOTNAMES=["The","This","That","They","Their","She","He","His","Her","Centre","Center","You","Your","Over","Last","Since","During","Recently","However","Customer","Customers","Area","Regional","Hearing","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday","January","February","March","April","May","June","July","August","September","October","November","December","Conversion","Sales","Revenue","It","In","At","On","As","When","After","Before","Brief","Scenario","Manager","Audiologist"];
+
+function guessName(t){
+  var re=/\b([A-Z][a-z]{2,})(?:,|\s+(?:is|has|was|joined|works|who|recently|started|currently|seems|appears))\b/g,m;
+  while((m=re.exec(t))){if(NOTNAMES.indexOf(m[1])===-1)return m[1]}
+  var m2=/\b(?:colleague|audiologist|manager|assistant|receptionist|called|named)\s+([A-Z][a-z]{2,})\b/.exec(t);
+  return m2&&NOTNAMES.indexOf(m2[1])===-1?m2[1]:"";
+}
+function guessRole(l){for(var i=0;i<ROLES.length;i++){if(l.indexOf(ROLES[i])>-1){var r=ROLES[i];return r.charAt(0).toUpperCase()+r.slice(1)}}return ""}
+function guessExp(l){var m=/(\d+)\s*(?:\+\s*)?years?/.exec(l);if(m&&Number(m[1])>=3)return "experienced";
+  if(has(l,["newly","recently joined","joined","trainee","new to","first year","months ago","recently qualified"]))return "new";return "developing"}
+function guessWill(l){if(has(l,["demotivat","disengag","resist","negative","reluctant","refus","frustrat","bored","less motivated","unmotivated","not motivated","lack of motivation","lost interest"]))return "low";
+  if(has(l,["keen","eager","enthusias","motivated","wants to","willing"]))return "high";return "unknown"}
+function dataLines(t){return sentences(t).filter(function(s){return /\d/.test(s)&&!(/years? of (?:experience|service)|joined .* ago/i.test(s)&&!/%/.test(s))}).slice(0,6)}
+function guessGoal(t,themes){
+  var l=t.toLowerCase();
+  if(themes.indexOf("conversion")>-1){
+    var s=sentences(t).filter(function(x){return /conver/i.test(x)&&/%/.test(x)}).join(" ");
+    var nums=(s.match(/\d+(?:\.\d+)?(?=%)/g)||[]).map(Number).filter(function(n){return n<80});
+    var avg=/(?:average|target|benchmark)[^%]{0,25}?(\d+(?:\.\d+)?)%/i.exec(s);
+    var cur=nums.length?Math.min.apply(null,nums):null,tgt=avg?Number(avg[1]):null;
+    if(cur!=null&&tgt!=null&&tgt>cur)return "Raise conversion from "+cur+"% towards "+tgt+"% within 90 days, without lowering customer satisfaction";
+    if(cur!=null)return "Raise conversion from "+cur+"% to [target]% within 90 days, without lowering customer satisfaction";
+    return "Raise conversion to [target]% within 90 days, without lowering customer satisfaction";}
+  if(themes.indexOf("attendance")>-1)return "Zero unplanned late starts over the next 8 weeks";
+  if(themes.indexOf("customer")>-1)return "Customer satisfaction back to [target]% within 3 months";
+  if(themes.indexOf("admin")>-1)return "100% of appointments recorded correctly in the CRM within 4 weeks";
+  if(themes.indexOf("skills")>-1)return "Key skill signed off as independent (Develop stage) within 12 weeks";
+  return "[Agree one measurable goal with a date]";
+}
+function detect(l,KB){var out=[];Object.keys(KB).forEach(function(k){if(has(l,KB[k].kw))out.push(k)});return out}
+function chips(el,KB,sel,name){
+  el.innerHTML=Object.keys(KB).map(function(k){return '<label class="chip"><input type="checkbox" name="'+name+'" value="'+k+'"'+(sel.indexOf(k)>-1?" checked":"")+'> '+esc(KB[k].label)+"</label>"}).join("");
+}
+function checked(name){return $$('input[name="'+name+'"]:checked').map(function(x){return x.value})}
+
+/* ---------- Coaching: analyse ---------- */
+$("#c-analyse").addEventListener("click",function(){
+  var t=$("#c-case").value.trim();if(!t){$("#c-case").focus();return}
+  var l=t.toLowerCase(),th=detect(l,CT);if(!th.length)th=["conversion"];
+  $("#c-name").value=guessName(t);$("#c-role").value=guessRole(l);
+  $("#c-exp").value=guessExp(l);$("#c-will").value=guessWill(l);
+  var s=sentences(t);
+  var prob=s.filter(function(x){return /(fallen|dropp|declin|below|under|late|absen|complain|struggl|not (?:been|following|recorded|using)|missed|less motivated|conflict|lower than|against an?|rarely|only \d)/i.test(x)});
+  $("#c-issue").value=(prob[0]||s[0]||"");
+  $("#c-data").value=dataLines(t).join("\n");$("#c-goal").value=guessGoal(t,th);
+  chips($("#c-themes"),CT,th,"cth");$("#c-fields").style.display="block";saveCoach();
+  $("#c-fields").scrollIntoView({behavior:"smooth"});
+});
+$("#c-clear").addEventListener("click",function(){$("#c-case").value="";$("#c-fields").style.display="none";$("#c-out").innerHTML="";store("coach",null);updateOutBtns()});
+
+/* ---------- Coaching: generate ---------- */
+function quadrant(exp,will,th){
+  var skillLow=exp==="new"||th.indexOf("skills")>-1;
+  var willLow=will==="low"||th.indexOf("engagement")>-1||th.indexOf("attendance")>-1;
+  if(will==="high")willLow=false;
+  if(skillLow&&willLow)return "direct";if(skillLow)return "guide";if(willLow)return "excite";return "delegate";
+}
+var QUAD={
+ direct:{t:"Low skill · Low will → DIRECT",d:"Be clear and structured: explain what good looks like, give step-by-step support, check in often. Build motivation through early, visible wins."},
+ guide:{t:"Low skill · High will → GUIDE",d:"They want to do well: invest in teaching and practice. Show, observe, give feedback quickly. Praise effort and progress."},
+ excite:{t:"High skill · Low will → EXCITE",d:"They can do it but aren’t. Explore the ‘why’ behind the drop: recognition, goals, frustrations, life outside work. Re-connect with purpose; agree ownership."},
+ delegate:{t:"High skill · High will → DELEGATE",d:"Something else is in the way – process, environment, workload. Remove blockers, stretch them, consider a mentor role."}
+};
+function lidStage(exp,th){if(exp==="new")return "Learn";if(exp==="experienced"&&th.indexOf("skills")===-1)return "Develop";return "Improve"}
+var LID={Learn:"Explain the why, show the how, shadow a colleague, role-play. Check: knows the key steps.",
+ Improve:"Real appointments observed, short feedback straight after, practise the hard cases. Check: consistent results.",
+ Develop:"Adapt to every customer, own personal goals, coach others. Check: can teach it."};
+
+function genCoach(){
+  var name=$("#c-name").value.trim()||"[Name]",role=$("#c-role").value.trim()||"colleague",exp=$("#c-exp").value,will=$("#c-will").value;
+  var issue=$("#c-issue").value.trim()||"[the performance issue]",data=lines($("#c-data").value),goal=$("#c-goal").value.trim()||"[measurable goal]";
+  var th=checked("cth");if(!th.length)th=["conversion"];
+  var q=quadrant(exp,will,th),stage=lidStage(exp,th),focus=th.slice(0,2).map(function(k){return CT[k].focus}).join(" and ");
+  var hyp=[],rea=[],opt=[],kpi=[];
+  th.forEach(function(k){hyp=hyp.concat(CT[k].hyp);rea=rea.concat(CT[k].reality);opt=opt.concat(CT[k].options);kpi=kpi.concat(CT[k].kpi)});
+  var firstData=data[0]||"[the data you observed]";
+  var h="";
+  h+='<h2>1 · Snapshot</h2><table><tr><th>Colleague</th><td>'+esc(name)+" – "+esc(role)+'</td></tr><tr><th>Issue</th><td>'+esc(issue)+'</td></tr><tr><th>Key data</th><td>'+(data.length?ul(data.map(esc)):'<span class="empty">Add the figures from the brief</span>')+'</td></tr><tr><th>Themes</th><td>'+th.map(function(k){return esc(CT[k].label)}).join(" · ")+'</td></tr><tr><th>Goal</th><td>'+esc(goal)+"</td></tr></table>";
+  h+='<h2>2 · My diagnosis (before the conversation)</h2>';
+  h+='<h3>Skill–Will matrix</h3><div class="quad">'+["excite","delegate","direct","guide"].map(function(k){return '<div class="'+(k===q?"hit":"")+'"><b>'+QUAD[k].t+"</b></div>"}).join("")+"</div>";
+  h+="<p><span class=\"tag\">Approach</span>"+QUAD[q].d+"</p>";
+  h+='<h3>Learn · Improve · Develop</h3><p><span class="tag">'+stage+"</span>"+LID[stage]+"</p>";
+  h+="<h3>Hypotheses to test – not conclusions</h3>"+ul(hyp.slice(0,5).map(esc));
+  h+='<h2>3 · Preparation checklist</h2>'+ul([
+    "Gather the facts: "+esc(data.length?data.join("; "):"results, trends, comparison with the area average"),
+    "Benchmark: what does a top-performing centre do differently?",
+    "Check the environment first: rota, lead flow, room availability, CRM, recent changes",
+    "Review past 1:1s, training records and any previous conversations",
+    "Book a private room and enough time (30–45 min); no interruptions",
+    "Go in curious: decide what I want to learn, not just what I want to say"]);
+  h+='<h2>4 · The conversation (GROW, 30–45 min)</h2>';
+  h+='<h3>Opening · 3 min</h3><div class="say">“'+esc(name)+', thanks for making time. I want this to be a supportive conversation about your '+esc(focus)+'. I’ve brought some data, but first I’d like to hear how you see things.”</div>';
+  h+='<h3>G · Goal · 5 min</h3>'+ul(["What would you like to get out of today?","What would a great month look like for you?","Agree the target: "+esc(goal)]);
+  h+='<h3>R · Reality · 12–15 min</h3><p>Share the data with SBI, then listen more than talk (aim for 70/30).</p>';
+  h+='<div class="say">Situation: [when/where]. Behaviour: '+esc(firstData)+". Impact: [on customers, the team, results]. “How do you see it?”</div>"+ul(rea.slice(0,6).map(esc).concat(["What’s going well that we can build on?","What’s getting in the way – inside or outside work?"]));
+  h+='<h3>O · Options · 8–10 min</h3><p>Ask first: “What could you try?” Then add ideas if needed:</p>'+ul(opt.slice(0,6).map(esc));
+  h+='<h3>W · Way forward · 5–8 min</h3>'+ul(["Agree 2–3 SMART actions – in their words","“On a scale of 1–10, how committed are you? What would make it a 10?”","Agree the support I will give and the review date","Summarise and ask them to play it back"]);
+  h+='<h2>5 · Support and accountability</h2><table><tr><th>Support I give</th><th>Accountability we agree</th></tr><tr><td>'+ul(["Time and coaching: observed appointments with feedback","A buddy / shadow day in a top centre","Remove blockers ("+(th.indexOf("admin")>-1?"system access, admin time":"rota, leads, equipment")+")","Recognition of progress"])+"</td><td>"+ul(["Clear goal: "+esc(goal),"Written action plan, shared with "+esc(name),"Weekly check-ins, formal review at 4 and 12 weeks","If no improvement after fair support: move to the formal performance process, in line with HR policy"])+"</td></tr></table>";
+  h+='<h2>6 · Action plan</h2><table><tr><th>Action</th><th>Owner</th><th>By when</th><th>Measure</th></tr>';
+  opt.slice(0,3).forEach(function(o,i){h+="<tr><td>"+esc(o)+"</td><td>"+esc(name)+(i===0?" + me":"")+"</td><td>"+["Week 1","Week 2","Week 4"][i]+"</td><td>"+esc(kpi[i%kpi.length]||"Agreed KPI")+"</td></tr>"});
+  h+="</table>";
+  h+='<h2>7 · Follow-up</h2>'+ul(["Week 1: quick check-in – first actions started?","Weeks 2–3: observe an appointment, feedback straight after","Week 4: review vs goal – adjust the plan","Week 12: formal review – celebrate, or agree next steps","KPIs to track: "+esc(kpi.slice(0,3).join("; "))]);
+  h+='<h2>8 · How to present my thinking to the assessors</h2>'+ul([
+    "<b>Facts first:</b> what the data says, without judging the person",
+    "<b>Hypotheses:</b> skill, will or environment – I’ll test them, not assume",
+    "<b>Approach:</b> "+QUAD[q].t.split("→")[1].trim()+" style, "+stage+" stage",
+    "<b>Conversation:</b> GROW, with SBI feedback and open questions",
+    "<b>Balance:</b> real support plus clear accountability and review dates",
+    "<b>Business outcome:</b> link to "+esc(kpi[0]||"results")+" and customer care"]);
+  h+='<h2>9 · Pitfalls to avoid</h2>'+ul(["Jumping to solutions before understanding the cause","Making it a telling-off – or so soft the issue is never named","Leaving without a measurable goal and a date","Promising support I can’t deliver"]);
+  $("#c-out").innerHTML='<div class="out">'+h+"</div>";updateOutBtns();saveCoach();
+  $("#c-out").scrollIntoView({behavior:"smooth"});
+}
+$("#c-generate").addEventListener("click",genCoach);
+
+/* ---------- Knowledge: change ---------- */
+var MT={
+ tech:{label:"New system / technology",kw:["crm","system","software","digital","online","app ","tablet","technology","platform","booking tool"],
+  why:"remove manual work and give customers a faster, more consistent experience",vision:"Less paperwork, more time with customers.",
+  resist:["Fear of not being able to use it","Extra admin time in a busy day","Worry about being monitored"],
+  know:"hands-on training in small groups, a practice version, one-page quick guides",quick:"one task the system makes visibly faster (e.g. automatic reminders)",
+  kpi:["System usage (records completed, log-ins)","Time spent on admin","Data quality / errors"]},
+ structure:{label:"Restructure / closure / move",kw:["restructur","merge","merger","closure","closing","close the","relocat","consolidat","redundan","new centre","open a new","opening a new","transfer","move to"],
+  why:"serve customers where demand is and keep the business sustainable",vision:"The same trusted care, in the right place.",
+  resist:["Job security","Longer commute or a new location","Losing the team or the customers they know"],
+  know:"clear facts on roles, locations and dates; the HR process explained step by step",quick:"every affected customer contacted personally with a clear handover",
+  kpi:["Customer retention through the move","Staff retention","Appointments kept"]},
+ process:{label:"New process / standard",kw:["process","procedure","protocol","standard","policy","compliance","checklist","journey","follow-up","follow up","aftercare"],
+  why:"give every customer the same high standard and stop losing customers between steps",vision:"Every customer, the same great journey.",
+  resist:["“We already do it our way”","It feels like micro-management","Extra steps in a busy day"],
+  know:"show the process live, role-play it, one-page guide",quick:"customers recovered thanks to the new step",
+  kpi:["Process completion rate","Conversion / follow-up rate","Customer satisfaction"]},
+ targets:{label:"Targets / incentives",kw:["target","commission","bonus","incentive","kpi","scorecard"],
+  why:"reward what matters: good sales and great care together",vision:"Rewarded for great sales and great care.",
+  resist:["Fear of earning less","Pressure to hard-sell","Feels unfair between centres"],
+  know:"worked examples of how the new scheme pays",quick:"early recognition of people who benefit",
+  kpi:["Target attainment","Quality measures (satisfaction, returns)","Staff turnover"]},
+ rota:{label:"Hours / rota",kw:["rota","opening hours","shift","weekend","saturday","evening","working pattern","late opening"],
+  why:"be open when customers can come",vision:"Open when customers need us – fairly shared.",
+  resist:["Impact on family and childcare","Fairness of who works when","Contract concerns"],
+  know:"clear rules for the new pattern and how swaps work",quick:"volunteers first and a fair rotation",
+  kpi:["Appointments in the new hours","Staff satisfaction","Absence"]},
+ product:{label:"Product / pricing",kw:["price","pricing","product","range","tier","portfolio","new model","launch"],
+  why:"give customers clearer choice and better value",vision:"Clear choices, confident conversations.",
+  resist:["Confidence explaining the new offer","Fear of customer push-back"],
+  know:"product training plus objection-handling role-plays",quick:"first successful sales shared with the team",
+  kpi:["Product mix","Average value per sale","Returns and complaints"]}
+};
+var GROUPS=[["audiologist","Audiologists"],["manager","Centre managers"],["receptionist","Front-desk / customer service"],["front desk","Front-desk / customer service"],["customer service","Front-desk / customer service"],["assistant","Assistants"],["customer","Customers"],["patient","Customers"],["head office","Head office / support teams"],["support office","Head office / support teams"],["it team","Head office / support teams"],["hr","Head office / support teams"],["staff","Centre teams"],["team","Centre teams"],["colleague","Centre teams"]];
+function guessGroups(l){var g=[];GROUPS.forEach(function(p){var re=new RegExp("\\b"+p[0]);if(re.test(l)&&g.indexOf(p[1])===-1)g.push(p[1])});if(!g.length)g=["Centre teams","Centre managers"];return g}
+function guessDeadline(l){var m=/(?:within|in|over|by)\s+(?:the\s+next\s+)?(\d+|one|two|three|four|six|twelve)\s*(day|week|month)s?/.exec(l)||/(?:from|by)\s+(?:the\s+)?(?:next|end of the)\s+(?:quarter|month|year)/.exec(l)||/(\d+)\s*(day|week|month)s?/.exec(l);return m?m[0]:""}
+function guessScope(l){var m=/(\d+|all|two|three|four|five|six|ten)\s+(?:of\s+(?:your|the)\s+)?(?:hearing\s+)?(?:centres|centers|clinics|branches|stores)/.exec(l);return m?m[0]:""}
+
+$("#m-analyse").addEventListener("click",function(){
+  var t=$("#m-case").value.trim();if(!t){$("#m-case").focus();return}
+  var l=t.toLowerCase(),th=detect(l,MT);if(!th.length)th=["process"];
+  var s=sentences(t);
+  var chg=s.filter(function(x){return /(introduc|implement|roll(?:ing)? out|launch|merg|replac|\bmust\b|will (?:be|now|move|merge|open|close|introduce|change)|moving to|switch)/i.test(x)})[0]||s[0]||"";
+  $("#m-what").value=chg;$("#m-why").value=MT[th[0]].why;
+  $("#m-scope").value=guessScope(l);$("#m-deadline").value=guessDeadline(l);
+  $("#m-groups").value=guessGroups(l).join(", ");
+  var r=s.filter(function(x){return /(worr|concern|resist|unhapp|fear|reluct|complain|rumou?r|push ?back|anxious|sceptic|skeptic|upset|unfair|struggle|not confident)/i.test(x)});
+  $("#m-resist").value=(r.length?r:MT[th[0]].resist).join("\n");
+  chips($("#m-themes"),MT,th,"mth");$("#m-fields").style.display="block";saveChange();
+  $("#m-fields").scrollIntoView({behavior:"smooth"});
+});
+$("#m-clear").addEventListener("click",function(){$("#m-case").value="";$("#m-fields").style.display="none";$("#m-out").innerHTML="";store("change",null);updateOutBtns()});
+
+function genChange(){
+  var what=$("#m-what").value.trim()||"[the change]",why=$("#m-why").value.trim()||"[the benefit]",scope=$("#m-scope").value.trim()||"the area",dl=$("#m-deadline").value.trim()||"[deadline]";
+  var groups=$("#m-groups").value.split(",").map(function(x){return x.trim()}).filter(Boolean);if(!groups.length)groups=["Centre teams"];
+  var resist=lines($("#m-resist").value);var th=checked("mth");if(!th.length)th=["process"];
+  var T=th.map(function(k){return MT[k]}),t0=T[0];
+  var allRes=resist.length?resist:t0.resist,know=T.map(function(x){return x.know}).join("; "),kpis=[];T.forEach(function(x){kpis=kpis.concat(x.kpi)});
+  var staff=groups.filter(function(g){return g!=="Customers"&&g.indexOf("Head office")===-1});if(!staff.length)staff=groups;
+  var h="";
+  h+='<h2>1 · Snapshot</h2><table><tr><th>Change</th><td>'+esc(what)+'</td></tr><tr><th>Why</th><td>'+esc(why)+'</td></tr><tr><th>Scope</th><td>'+esc(scope)+'</td></tr><tr><th>Deadline</th><td>'+esc(dl)+'</td></tr><tr><th>Type</th><td>'+T.map(function(x){return esc(x.label)}).join(" · ")+'</td></tr><tr><th>Main concerns</th><td>'+ul(allRes.map(esc))+"</td></tr></table>";
+  h+='<div class="say">Opening line: “Change succeeds when people understand the why and see what’s in it for them. So my plan starts with listening and a pilot, not with an announcement.”</div>';
+  h+='<h2>2 · Who is affected</h2><table><tr><th>Group</th><th>What changes for them</th><th>Likely concern</th><th>What they need</th></tr>';
+  groups.forEach(function(g,i){var cust=g==="Customers";h+="<tr><td>"+esc(g)+"</td><td>"+(cust?"How they book, are seen or followed up":"Daily routine and tasks")+"</td><td>"+esc(cust?"Will it still feel personal?":allRes[i%allRes.length])+"</td><td>"+(cust?"Clear, early information; same trusted faces":"The why, training, time, a voice in the pilot")+"</td></tr>"});
+  h+="</table>";
+  h+='<h2>3 · The plan – Kotter’s 8 steps</h2><ol>'+[
+   "<b>Create urgency.</b> Explain why this matters now: "+esc(why)+". Use facts the team recognises and the customer impact, not just numbers.",
+   "<b>Build a guiding coalition.</b> A change champion in each centre – respected, not necessarily the manager – plus at least one sceptic from "+esc(staff.join(", "))+". Involve HR / IT where needed. Meet weekly.",
+   "<b>Form the vision.</b> One simple line: “"+esc(t0.vision)+"” – and a short plan: pilot, roll-out, embed by "+esc(dl)+".",
+   "<b>Communicate it.</b> Face to face in every centre first, then short weekly updates. Tackle the main fear head-on: "+esc(allRes[0])+". Open Q&amp;A channel.",
+   "<b>Remove obstacles.</b> Training: "+esc(know)+". Fix practical blockers (time, rota, equipment). Handle resistance one-to-one.",
+   "<b>Generate quick wins.</b> Pilot in 1–2 centres (one strong, one weaker) for 4–6 weeks. Celebrate: "+esc(t0.quick)+".",
+   "<b>Build on the change.</b> Roll out in waves using the pilot’s lessons; pilot champions coach the next wave; monthly KPI review.",
+   "<b>Anchor it in the culture.</b> Build it into induction, 1:1s, scorecards and recognition. Managers own it locally. Retire the old way."
+  ].map(function(x){return "<li>"+x+"</li>"}).join("")+"</ol>";
+  h+='<h2>4 · The people side – ADKAR</h2><table><tr><th>Stage</th><th>What I do</th><th>Signal we’re there</th></tr>'+[
+   ["Awareness","Share the why and the facts in person; answer the rumours early","People can explain the why in their own words"],
+   ["Desire","Show what’s in it for them; involve sceptics in the pilot; listen to concerns","Questions and ideas replace complaints; pilot volunteers"],
+   ["Knowledge",esc(know),"Training completed; basic tasks done correctly"],
+   ["Ability","On-the-job support in the first weeks; extra time for the less confident; quick help desk","The new way is used every day without help"],
+   ["Reinforcement","Recognise early adopters; monthly review; part of induction and 1:1s","Nobody goes back to the old way after 3 months"]
+  ].map(function(r){return "<tr><td><b>"+r[0]+"</b></td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"}).join("")+"</table>";
+  h+="<p><span class=\"tag\">Use it</span>For each person who resists, ask which stage they are stuck at. Fear or disagreement = <b>Desire</b> (show benefits, involve them). “I can’t do it” = <b>Knowledge/Ability</b> (training, time, support).</p>";
+  h+='<h2>5 · Timeline to '+esc(dl)+'</h2><table><tr><th>Phase</th><th>When</th><th>Key actions</th><th>Gate</th></tr>'+
+   "<tr><td>Prepare</td><td>First 2 weeks</td><td>Plan, champions, briefings in every centre, baseline KPIs</td><td>Everyone knows the why</td></tr>"+
+   "<tr><td>Pilot</td><td>Next 4–6 weeks</td><td>1–2 centres, training, weekly feedback, fix issues</td><td>Pilot KPIs improving</td></tr>"+
+   "<tr><td>Roll-out</td><td>Up to the deadline</td><td>Waves of centres, champions coach, support on site</td><td>All centres live</td></tr>"+
+   "<tr><td>Embed</td><td>3 months after</td><td>Reviews, recognition, induction, retire old way</td><td>Sustained results</td></tr></table>";
+  h+='<h2>6 · Communication plan</h2><table><tr><th>Who</th><th>What</th><th>When</th><th>How</th></tr>'+
+   "<tr><td>Centre managers</td><td>Full briefing, their role, Q&amp;A pack</td><td>Week 1</td><td>Meeting / call</td></tr>"+
+   "<tr><td>"+esc(staff.join(", "))+"</td><td>Why, what changes for them, support available</td><td>Weeks 1–2</td><td>Face to face in each centre</td></tr>"+
+   (groups.indexOf("Customers")>-1?"<tr><td>Customers</td><td>What’s better for them, what stays the same</td><td>Before go-live</td><td>In centre, letter / SMS</td></tr>":"")+
+   "<tr><td>Everyone</td><td>Progress, wins, answers to questions</td><td>Weekly</td><td>Short update</td></tr>"+
+   "<tr><td>Regional Director</td><td>Progress vs KPIs, risks, decisions needed</td><td>Monthly</td><td>Report / call</td></tr></table>";
+  h+='<h2>7 · Risks and mitigations</h2><table><tr><th>Risk</th><th>Mitigation</th></tr>'+
+   allRes.slice(0,3).map(function(r){return "<tr><td>"+esc(r)+"</td><td>Address it openly in briefings; involve those affected in the pilot; 1:1 support</td></tr>"}).join("")+
+   "<tr><td>Results dip during the transition</td><td>Plan around peak times; extra support on site; agree a short tolerance period</td></tr>"+
+   "<tr><td>Change fatigue / more people leave</td><td>Pace the roll-out; listen; recognise effort; watch turnover monthly</td></tr></table>";
+  h+='<h2>8 · How we measure success</h2>'+ul(kpis.slice(0,5).map(esc).concat(["Staff feedback / pulse check","Customer satisfaction stays at or above today’s level"]));
+  h+='<h2>9 · How to present my answer (about 10 min)</h2><ol>'+["<b>Understanding (1 min):</b> what changes, who is affected, the main risks","<b>Approach – Kotter (4 min):</b> group the 8 steps into Prepare (1–4), Implement (5–6), Sustain (7–8)","<b>People – ADKAR (2 min):</b> two concrete examples of resistance and how I handle them","<b>Measures and timeline (2 min):</b> KPIs, pilot, roll-out, gates","<b>Close (1 min):</b> the biggest risk and my mitigation"].map(function(x){return "<li>"+x+"</li>"}).join("")+"</ol>";
+  $("#m-out").innerHTML='<div class="out">'+h+"</div>";updateOutBtns();saveChange();
+  $("#m-out").scrollIntoView({behavior:"smooth"});
+}
+$("#m-generate").addEventListener("click",genChange);
+
+/* ---------- Output buttons ---------- */
+$("#b-print").addEventListener("click",function(){window.print()});
+$("#b-edit").addEventListener("click",function(){var f=current==="coach"?$("#c-fields"):$("#m-fields");if(f)f.scrollIntoView({behavior:"smooth"})});
+$("#b-copy").addEventListener("click",function(){
+  var out=current==="coach"?$("#c-out"):$("#m-out");var txt=out.innerText;
+  function done(){$("#copy-msg").textContent="Piano copiato."}
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){$("#copy-msg").textContent="Copia non riuscita: seleziona il testo a mano."}document.body.removeChild(ta)}
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,fallback)}else fallback()}catch(e){fallback()}
+});
+
+/* ---------- Save / restore ---------- */
+function vals(ids){var o={};ids.forEach(function(i){o[i]=$("#"+i).value});return o}
+var CIDS=["c-case","c-name","c-role","c-exp","c-will","c-issue","c-data","c-goal"],MIDS=["m-case","m-what","m-why","m-scope","m-deadline","m-groups","m-resist"];
+function saveCoach(){var o=vals(CIDS);o.th=checked("cth");o.open=$("#c-fields").style.display==="block";o.gen=!!$("#c-out").innerHTML;store("coach",o)}
+function saveChange(){var o=vals(MIDS);o.th=checked("mth");o.open=$("#m-fields").style.display==="block";o.gen=!!$("#m-out").innerHTML;store("change",o)}
+CIDS.forEach(function(i){$("#"+i).addEventListener("input",saveCoach)});MIDS.forEach(function(i){$("#"+i).addEventListener("input",saveChange)});
+document.addEventListener("change",function(e){if(e.target.name==="cth")saveCoach();if(e.target.name==="mth")saveChange()});
+(function restore(){
+  var c=load("coach");if(c){CIDS.forEach(function(i){if(c[i]!=null)$("#"+i).value=c[i]});if(c.open){chips($("#c-themes"),CT,c.th||[],"cth");$("#c-fields").style.display="block";if(c.gen)genCoach()}}
+  var m=load("change");if(m){MIDS.forEach(function(i){if(m[i]!=null)$("#"+i).value=m[i]});if(m.open){chips($("#m-themes"),MT,m.th||[],"mth");$("#m-fields").style.display="block";if(m.gen)genChange()}}
+  window.scrollTo(0,0);updateOutBtns();
+})();
+
+/* ---------- Practice cases (invented) ---------- */
+var CASES=[
+ {type:"coach",title:"Coaching 1 · Conversion in decline",text:"Sarah is a Hearing Aid Audiologist with 6 years of experience at one of your centres. Over the last 3 months her conversion rate has fallen from 32% to 19%, while the area average is 27%. Customer satisfaction for her appointments remains high at 94%. Her centre manager says she seems less motivated since a colleague she worked closely with left. She has not been following up customers who did not buy."},
+ {type:"coach",title:"Coaching 2 · New audiologist struggling",text:"Tom joined the company 4 months ago as a newly qualified audiologist. He is keen and well liked by customers, but his conversion is 14% against an area average of 27%. Observations show he explains test results in technical terms and rarely makes a clear recommendation. He has had the standard induction but no observed appointments since."},
+ {type:"coach",title:"Coaching 3 · Lateness and admin",text:"Priya is a customer service coordinator with 3 years of service. In the last 6 weeks she has been late 7 times and several appointments were not recorded in the CRM, causing two complaints from customers who were not reminded. Colleagues say she seems stressed and mentioned she is caring for a family member."},
+ {type:"change",title:"Change 1 · New CRM in 10 centres",text:"The company is introducing a new CRM and online booking system across all 10 centres in your area within 3 months. Audiologists are worried about extra admin time and some staff are not confident with technology. In two centres there is a rumour that the new dashboard will be used to monitor individuals. Training from head office is limited to one day per centre."},
+ {type:"change",title:"Change 2 · Two centres merging",text:"Due to a lease ending, two of your centres 4 miles apart will merge into one larger centre in 6 months. Staff from the closing centre are worried about their commute and whether there will be roles for everyone. Many long-standing customers of the closing centre are elderly and may struggle to travel."},
+ {type:"change",title:"Change 3 · Saturday opening",text:"To meet customer demand, all centres in your area must open on Saturdays from next quarter. Currently most centres are closed at weekends. Several audiologists have childcare commitments and feel the change is unfair. Managers are concerned about covering the rota without increasing costs."}
+];
+$("#p-cases").innerHTML=CASES.map(function(c,i){return '<div class="case"><h3>'+esc(c.title)+"</h3><p>"+esc(c.text)+'</p><button class="btn small" data-case="'+i+'">Usa questo caso</button></div>'}).join("");
+$$("[data-case]").forEach(function(b){b.addEventListener("click",function(){
+  var c=CASES[Number(b.getAttribute("data-case"))],tab=c.type==="coach"?"coach":"change";
+  $("#"+(tab==="coach"?"c-case":"m-case")).value=c.text;
+  $$('nav button[data-tab="'+tab+'"]')[0].click();$("#"+(tab==="coach"?"c-analyse":"m-analyse")).click();
+})});
+
+/* ---------- Model cheat sheet (own summaries) ---------- */
+var MODELS=[
+ ["GROW – coaching conversation","<b>Goal</b> what they want to achieve · <b>Reality</b> where things are now and why · <b>Options</b> what they could do · <b>Way forward</b> what they will do, by when, and how committed they are. Ask more than you tell."],
+ ["Skill–Will matrix – diagnose under-performance","Low skill + low will → <b>Direct</b>. Low skill + high will → <b>Guide</b>. High skill + low will → <b>Excite</b>. High skill + high will → <b>Delegate</b> (look for blockers in the environment)."],
+ ["SBI – feedback","<b>Situation</b> (when/where) · <b>Behaviour</b> (what you saw, factual) · <b>Impact</b> (on customers, team, results). Then ask: “How do you see it?”"],
+ ["Learn · Improve · Develop – skills","<b>Learn</b>: explain why, show how, shadow, role-play. <b>Improve</b>: observed real appointments, quick feedback, hard cases. <b>Develop</b>: adapt, own goals, coach others."],
+ ["Kotter – 8 steps of change","1 Urgency · 2 Coalition · 3 Vision · 4 Communicate · 5 Remove obstacles · 6 Quick wins · 7 Build on the change · 8 Anchor in the culture. Group them: Prepare (1–4), Implement (5–6), Sustain (7–8)."],
+ ["ADKAR – change for each person","<b>Awareness</b> of why · <b>Desire</b> to take part · <b>Knowledge</b> of how · <b>Ability</b> to do it day to day · <b>Reinforcement</b> so it lasts. Find the stage where someone is stuck."],
+ ["Loyalty ladder – customer growth","Prospect → Customer → Client → Supporter → Advocate → Partner (Payne, Christopher &amp; Ballantyne). Each rung up is worth more: conversion, aftercare, add-ons, referrals, community."],
+ ["SMART – goals","Specific · Measurable · Achievable · Relevant · Time-bound. Example: “Conversion from 19% to 25% by 31 March, satisfaction ≥ 92%.”"]
+];
+$("#models").innerHTML=MODELS.map(function(m){return '<div class="model"><h3>'+m[0]+"</h3><p>"+m[1]+"</p></div>"}).join("");
+})();
+</script>
+</body>
+</html>
